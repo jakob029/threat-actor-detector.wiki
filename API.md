@@ -1,16 +1,16 @@
-## Requests
+# Requests
 
 <details>
 
 <summary>Analysis</summary>
 
-### POST
+## POST
 
 sends a question to the llm and gives the llm response as a response.
 
     http://<HOST>:<PORT>/analyzis
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -19,7 +19,7 @@ sends a question to the llm and gives the llm response as a response.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -32,7 +32,7 @@ sends a question to the llm and gives the llm response as a response.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -40,13 +40,13 @@ sends a question to the llm and gives the llm response as a response.
 } 
 ```
 
-### GET
+## GET
 
 Get graph from previous analyzis call.
 
     http://<HOST>:<PORT>/analyzis/<CONVERSATION_ID>
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -58,7 +58,7 @@ Get graph from previous analyzis call.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -71,13 +71,13 @@ Get graph from previous analyzis call.
 
 <summary>Authentication</summary>
 
-### POST
+## POST
 
 Signs the user in and returns their UID.
 
     http://<HOST>:<PORT>/user/login
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -86,7 +86,7 @@ Signs the user in and returns their UID.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -95,7 +95,7 @@ Signs the user in and returns their UID.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -109,13 +109,13 @@ Signs the user in and returns their UID.
 
 <summary>Registration</summary>
 
-### POST
+## POST
 
 Registers a new user.
 
     http://<HOST>:<PORT>/user/register
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -124,7 +124,7 @@ Registers a new user.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -132,7 +132,7 @@ Registers a new user.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -146,13 +146,13 @@ Registers a new user.
 
 <summary>User deletion</summary>
 
-### DELETE
+## DELETE
 
 Deletes a user and all conversations.
 
     http://<HOST>:<PORT>/user/<UID>
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -161,7 +161,7 @@ Deletes a user and all conversations.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -169,7 +169,7 @@ Deletes a user and all conversations.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -184,13 +184,13 @@ Deletes a user and all conversations.
 
 <summary>Conversations</summary>
 
-### POST
+## POST
 
 Create a new conversation.
 
     http://<HOST>:<PORT>/conversations
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -199,7 +199,7 @@ Create a new conversation.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -208,7 +208,7 @@ Create a new conversation.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -216,13 +216,13 @@ Create a new conversation.
 }
 ```
 
-### POST
+## POST
 
 Create a new conversation.
 
     http://<HOST>:<PORT>/conversations
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -231,7 +231,7 @@ Create a new conversation.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -240,20 +240,20 @@ Create a new conversation.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
     "mesage": "<ERROR_MESSAGE>"
 }
 ```
-### GET
+## GET
 
 Get all user conversations.
 
     http://<HOST>:<PORT>/conversation/<USER_ID>
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -265,7 +265,7 @@ Get all user conversations.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -273,17 +273,17 @@ Get all user conversations.
 }
 ```
 
-### DELETE
+## DELETE
 
 Deletes a conversation(s).
 
     http://<HOST>:<PORT>/conversations
 
-#### Request body
+### Request body
 
 It will follow *option 2* if both the *cid* and *uid* is given.
 
-##### Option 1 delete all conversations
+#### Option 1 delete all conversations
 
 ```json
 {
@@ -291,7 +291,7 @@ It will follow *option 2* if both the *cid* and *uid* is given.
 }
 ```
 
-##### Option 2 delete one conversation
+#### Option 2 delete one conversation
 
 ```json
 {
@@ -299,7 +299,7 @@ It will follow *option 2* if both the *cid* and *uid* is given.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -307,7 +307,7 @@ It will follow *option 2* if both the *cid* and *uid* is given.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -323,11 +323,11 @@ It will follow *option 2* if both the *cid* and *uid* is given.
 
 Adds a message to an already existing conversation.
 
-### POST
+## POST
 
     http://<HOST>:<PORT>/messages
 
-#### Request body
+### Request body
 
 ```json
 {
@@ -336,7 +336,7 @@ Adds a message to an already existing conversation.
 }
 ```
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -345,7 +345,7 @@ Adds a message to an already existing conversation.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -353,13 +353,13 @@ Adds a message to an already existing conversation.
 }
 ```
 
-### GET
+## GET
 
 Get all messages for a conversation.
 
     http://<HOST>:<PORT>/messages/<CONVERSATION_ID>
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -381,7 +381,7 @@ Get all messages for a conversation.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -389,13 +389,13 @@ Get all messages for a conversation.
 }
 ```
 
-### DELETE
+## DELETE
 
 Removes all messages and the graph for a conversation.
 
     http://<HOST>:<PORT>/messages/<CONVERSATION_ID>
 
-#### Response body
+### Response body
 
 ```json
 {
@@ -403,7 +403,7 @@ Removes all messages and the graph for a conversation.
 }
 ```
 
-#### Failed
+### Failed
 
 ```json
 {
@@ -413,7 +413,7 @@ Removes all messages and the graph for a conversation.
 
 </details>
 
-## Packages
+# Packages
 
 - **backend_connectors**: Package containing everything related to backend connections.
     - **.database_connector**: Module holding all the database related functions.
@@ -429,7 +429,7 @@ Removes all messages and the graph for a conversation.
     - **.user_handler**: Internal user handler, between endpoint and connector.
     - **.conversation_handler**: Internal conversation handler, between endpoint and database.
  
-## Environment variables
+# Environment variables
 
 - `LLM_MODEL` which modle to user, default: `llama3.2`
 - `LLM_ADDRESS` full address to llm host, default: `http://100.77.88.10`
@@ -440,9 +440,9 @@ Removes all messages and the graph for a conversation.
 - `TAD_MYSQL_DATABASE` database name.
 - `IOC_MYSQL_DATABASE` IoC database name.
 
-## Example usage
+# Example usage
 
-### Register and login
+## Register and login
 
 First create user with:
 
@@ -466,7 +466,7 @@ http://<HOST>:<PORT>/user/login
 
 which uppon success will return the *uid*, eg. 'a3921875-a9a2-11ef-b4c2-bc2411c91e6c'.
 
-### Conversations
+## Conversations
 
 Now a conversation can be created:
 
@@ -508,7 +508,7 @@ http://<HOST>:<PORT>/conversations/a3921875-a9a2-11ef-b4c2-bc2411c91e6c
 
 Now all the conversations the user with the given *uid* will be returned.
 
-### Messages
+## Messages
 
 To ask the LLM to, for example, clareify something in the response one could call:
 
