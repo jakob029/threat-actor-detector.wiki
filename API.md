@@ -1,5 +1,3 @@
-# API
-
 ## Requests
 
 <details>
