@@ -2,10 +2,7 @@ Variables surrounded by '{}' are requierd.
 
 # Procedures
 
-<details>
-<summary>Register New User</summary>
-
-<br>
+## Register New User
 
 Creates a new user.
 
@@ -17,12 +14,7 @@ CALL register_new_user({username}, {password hash}, {salt})
 cursor.callproc("register_new_user", ({username}, {hash}, {salt}))
 ```
   
-</details>
-
-<details>
-<summary>Update User Auth</summary>
-
-<br>
+## Update User Auth
 
 Updates the password hash, salt and last login, call at every login
 
@@ -34,12 +26,7 @@ CALL update_user_auth({uid}, {salt})
 cursor.callproc("update_user_auth", ({uid}, {salt}))
 ```
   
-</details>
-
-<details>
-<summary>Reset conversation</summary>
-
-<br>
+## Reset conversation
 
 Deletes all messages and graphs for a conversation.
 
@@ -51,12 +38,7 @@ CALL reset_conversation({cid})
 cursor.callproc("reset_conversation", ({cid}, ))
 ```
   
-</details>
-
-<details>
-<summary>Register new user</summary>
-
-<br>
+## Register new user
 
 Registers a new user.
 
@@ -68,12 +50,7 @@ CALL register_new_user({username}, {password_hash}, {salt})
 cursor.callproc("register_new_user", ({username}, {password_hash}, {salt}))
 ```
   
-</details>
-
-<details>
-<summary>Delete user</summary>
-
-<br>
+## Delete user
 
 Deletes a user and all the conversations with it.
 
@@ -85,12 +62,7 @@ CALL delete_user({uid})
 cursor.callproc("delete_user", ({uid},))
 ```
   
-</details>
-
-<details>
-<summary>Delete conversation<summary>
-
-<br>
+## Delete conversation
 
 Completely removes a conversation.
 
@@ -102,12 +74,7 @@ CALL delete_conversation({cid},)
 cursor.callproc("delete_conversation", ({cid},))
 ```
   
-</details>
-
-<details>
-<summary>delete_all_conversations</summary>
-
-<br>
+## Delete all conversations
 
 Deletes all the users conversations.
 
@@ -119,12 +86,7 @@ CALL delete_all_conversations({uid},)
 cursor.callproc("delete_all_conversations", ({uid},))
 ```
   
-</details>
-
-<details>
-<summary>create_conversation</summary>
-
-<br>
+## create_conversation
 
 Creates a new conversation for the user.
 
@@ -136,12 +98,7 @@ CALL create_conversation({uid}, {title}, {out_cid})
 cursor.callproc("create_conversation", ({uid}, {title}, {out_cid}))
 ```
   
-</details>
-
-<details>
-<summary>Add message</summary>
-
-<br>
+## Add message
 
 Adds a new message to the conversation.
 
@@ -152,13 +109,8 @@ CALL add_message({message}, {role}, {cid})
 ```python
 cursor.callproc("add_message", ({message}, {role}, {cid}))
 ```
-  
-</details>
 
-<details>
-<summary>Add data point</summary>
-
-<br>
+## Add data point
 
 Adds a new data point to a graph.
 
@@ -169,8 +121,6 @@ CALL add_data_point({cid}, {name}, {value})
 ```python
 cursor.callproc("add_data_point", ({cid}, {name}, {value}))
 ```
-  
-</details>
 
 # Tables
 
