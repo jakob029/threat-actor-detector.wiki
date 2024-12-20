@@ -1,4 +1,11 @@
 # General setup instructions
+Each of the following system components are required for a fully working version of the project.
+It is recommended to use a similar network setup to the one outlined under the network tab. However, that is optional.
+
+It is assumed that each component is configured on a Linux based system, preferably running Debian.
+
+## API
+
 
 # Developer instructions
 
