@@ -67,7 +67,14 @@ sudo systemctl enable vector_db
 The vector database will then start to build the embedding. This will take approximately 1 minutes on a modern CPU if not GPU accelerated.
 
 ## Frontend
-Initially, set up the .env file
+Initially, set up the .env file according to [these](https://github.com/jakob029/threat-actor-detector/blob/main/docs/run_instructions.md#for-forntend) instructions.
+
+Then, set up the service file:
+```bash
+cp services/frontend.service /etc/systemd/system
+sudo systemctl start frontend
+sudo systemctl enable frontend
+```
 
 # Developer instructions
 
