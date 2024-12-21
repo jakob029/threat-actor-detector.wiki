@@ -76,6 +76,11 @@ sudo systemctl start frontend
 sudo systemctl enable frontend
 ```
 
+## SQL database
+Initials, MySQL shall be [installed](https://docs.vultr.com/how-to-install-mysql-on-debian-12) and initiated with [user accessible from the API](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql), following the linked instructions.
+
+Then set up the tables and procedures found [here](https://github.com/jakob029/threat-actor-detector/tree/main/src/database).
+
 # Developer instructions
 
 The Python code in this application shall be run using python version 3.10 or newer.
