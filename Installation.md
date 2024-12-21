@@ -5,8 +5,68 @@ It is recommended to use a similar network setup to the one outlined under the n
 
 It is assumed that each component is configured on a Linux based system, preferably running Debian.
 
-## API
+Start of by cloning this repository.
 
+## Ollama
+It is required to set up two LLM-models in Ollama.
+
+Initially, install Ollama following [these](https://ollama.com/download) instructions.
+To download the first model and initiate the Ollama API, run the following:
+
+`ollama run llama3.1:8b`
+
+Next, the fine-tuned model shall be added, run:
+`
+cd threat-actor-detector/finetuned_models
+ollama create ioc_parser
+ollama run ioc_parser
+/bye
+`
+In the last step, make sure the cwd contains the 'Modelfile'.
+
+Note: It is advised to run this application GPU accelerated, make sure to install the drivers for the dedicated GPU in the system.
+
+## API
+To run the back end API, initially an environment shall be created:
+`
+cd threat-actor-detector
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install .
+`
+Next, create an .env file:
+`
+touch src/api/.env
+`
+The file content should be according to [this](https://github.com/jakob029/threat-actor-detector/blob/main/docs/run_instructions.md#linux-and-wsl-or-mac-os-1) 
+
+
+Now, the service file needs to be placed system directory:
+`
+cp services/api.service /etc/systemd/system
+`
+Then start the API and set it to auto start on startup:
+`
+sudo systemctl enable api
+sudo systemctl start api
+`
+
+## Vector database
+If this application is run on a separate machine (or VM) than the API, use the same steps to set up the python environment. Otherwise, the same environment will be used in this step.
+
+Set up the .env according to [these](https://github.com/jakob029/threat-actor-detector/blob/main/docs/run_instructions.md#linux-and-wsl-or-mac-os-2) instructions.
+
+Then copy the service file and initiate the service:
+`
+cp services/vector_db.service /etc/systemd/system
+sudo systemctl start vector_db
+sudo systemctl enable vector_db
+`
+The vector database will then start to build the embedding. This will take approximately 1 minutes on a modern CPU if not GPU accelerated.
+
+## Frontend
+Initially, set up the .env file
 
 # Developer instructions
 
